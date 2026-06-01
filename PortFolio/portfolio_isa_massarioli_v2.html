@@ -1,0 +1,596 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Isa Massarioli — Social Media & Branding</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;1,400&family=DM+Sans:ital,wght@0,300;0,400;0,500;1,400&display=swap" rel="stylesheet">
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+:root{
+  --bg:#0e0c10;
+  --bg2:#15121a;
+  --bg3:#1e1924;
+  --bg4:#251f2e;
+  --accent:#c9a97a;
+  --accent2:#e8c89a;
+  --purple:#8b5cf6;
+  --pink:#e879a0;
+  --text:#f0ece8;
+  --muted:#8a8292;
+  --border:rgba(201,169,122,0.15);
+  --border2:rgba(201,169,122,0.28);
+  --primary:#d4a574;
+  --secondary:#8b7355;
+  --accent-pink:#e879a0;
+  --accent-purple:#8b5cf6;
+}
+
+/* ── IMAGENS PORTFOLIO ── */
+.portfolio-image {
+  width: 100%;
+  height: 280px;
+  background: linear-gradient(135deg, rgba(139, 92, 246, 0.1), rgba(232, 137, 160, 0.1));
+  border-radius: 12px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 0.9rem;
+  color: var(--muted);
+  margin-bottom: 1rem;
+  overflow: hidden;
+  position: relative;
+}
+
+.portfolio-image img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 0.3s ease;
+}
+
+.pcard:hover .portfolio-image img {
+  transform: scale(1.05);
+}
+html{scroll-behavior:smooth}
+body{background:var(--bg);color:var(--text);font-family:'DM Sans',sans-serif;overflow-x:hidden}
+
+/* ── GRADIENTES E EFEITOS ── */
+body::before{content:'';position:fixed;top:-50%;right:-50%;width:800px;height:800px;background:radial-gradient(circle, rgba(212, 165, 116, 0.03), transparent 70%);pointer-events:none;z-index:0}
+body::after{content:'';position:fixed;bottom:-50%;left:-50%;width:600px;height:600px;background:radial-gradient(circle, rgba(232, 137, 160, 0.02), transparent 70%);pointer-events:none;z-index:0}
+
+/* ── NAV ── */
+nav{position:fixed;top:0;left:0;right:0;z-index:100;padding:1.1rem 2.5rem;display:flex;justify-content:space-between;align-items:center;background:rgba(14,12,16,0.88);backdrop-filter:blur(14px);border-bottom:0.5px solid var(--border)}
+.nav-logo{font-family:'Playfair Display',serif;font-size:1rem;color:var(--accent);letter-spacing:0.06em}
+.nav-links{display:flex;gap:1.8rem;list-style:none}
+.nav-links a{color:var(--muted);text-decoration:none;font-size:0.8rem;letter-spacing:0.1em;text-transform:uppercase;transition:color 0.25s}
+.nav-links a:hover{color:var(--accent)}
+@media(max-width:700px){.nav-links{display:none}}
+
+/* ── HERO ── */
+.hero{min-height:100vh;display:flex;align-items:center;justify-content:center;padding:6rem 2rem 4rem;position:relative;overflow:hidden}
+.hero-bg{position:absolute;inset:0;background:linear-gradient(135deg, rgba(212, 165, 116, 0.08) 0%, rgba(139, 92, 246, 0.05) 50%, rgba(232, 137, 160, 0.05) 100%)}
+.hero-content{text-align:center;position:relative;z-index:1;max-width:780px}
+.hero-eyebrow{display:inline-flex;align-items:center;gap:0.6rem;font-size:0.75rem;letter-spacing:0.2em;text-transform:uppercase;color:var(--accent);margin-bottom:1.8rem;opacity:0;animation:fadeUp 0.8s 0.1s forwards}
+.hero-eyebrow span{width:28px;height:0.5px;background:var(--accent)}
+h1.hero-title{font-family:'Playfair Display',serif;font-size:clamp(3rem,8.5vw,6.8rem);line-height:1.04;margin-bottom:1.5rem;opacity:0;animation:fadeUp 0.8s 0.3s forwards}
+h1.hero-title em{color:var(--accent);font-style:italic}
+.hero-sub{font-size:1rem;color:var(--muted);line-height:1.75;margin:0 auto 2.5rem;max-width:500px;opacity:0;animation:fadeUp 0.8s 0.5s forwards}
+.hero-cta{display:flex;gap:1rem;flex-wrap:wrap;justify-content:center;opacity:0;animation:fadeUp 0.8s 0.7s forwards}
+.btn-gold{background:var(--accent);color:#0e0c10;padding:0.85rem 2.2rem;border-radius:60px;font-size:0.88rem;font-weight:500;text-decoration:none;letter-spacing:0.04em;transition:background 0.2s,transform 0.2s,box-shadow 0.2s;position:relative;overflow:hidden}
+.btn-gold::before{content:'';position:absolute;top:0;left:-100%;width:100%;height:100%;background:rgba(255,255,255,0.2);transition:left 0.3s}
+.btn-gold:hover{background:var(--accent2);transform:translateY(-2px);box-shadow:0 6px 20px rgba(212, 165, 116, 0.3)}
+.btn-gold:hover::before{left:100%}
+.btn-ghost{border:0.5px solid var(--border2);color:var(--text);padding:0.85rem 2.2rem;border-radius:60px;font-size:0.88rem;text-decoration:none;letter-spacing:0.04em;transition:border-color 0.2s,transform 0.2s,background 0.2s}
+.btn-ghost:hover{border-color:var(--accent);color:var(--accent);transform:translateY(-2px);background:rgba(212, 165, 116, 0.05)}
+
+/* ── CLIENTES LOGOS ── */
+.clientes-bar{background:var(--bg2);border-top:0.5px solid var(--border);border-bottom:0.5px solid var(--border);padding:1.4rem 2rem;overflow:hidden}
+.clientes-track{display:flex;gap:3rem;align-items:center;animation:slide 18s linear infinite;white-space:nowrap}
+.cliente-name{font-size:0.75rem;letter-spacing:0.18em;text-transform:uppercase;color:var(--muted);flex-shrink:0}
+@keyframes slide{0%{transform:translateX(0)}100%{transform:translateX(-50%)}}
+
+/* ── SECTIONS ── */
+.container{max-width:1060px;margin:0 auto}
+.s-label{font-size:0.72rem;letter-spacing:0.22em;text-transform:uppercase;color:var(--accent);margin-bottom:1rem;animation:fadeUp 0.6s ease-out}
+.s-title{font-family:'Playfair Display',serif;font-size:clamp(2rem,4.5vw,3.2rem);line-height:1.15;margin-bottom:1.5rem;animation:fadeUp 0.8s ease-out}
+.s-title em{color:var(--accent);font-style:italic}
+
+/* ── SOBRE ── */
+.sobre{background:var(--bg2)}
+.sobre-grid{display:grid;grid-template-columns:1fr 1fr;gap:5rem;align-items:start}
+@media(max-width:720px){.sobre-grid{grid-template-columns:1fr;gap:2.5rem}}
+.sobre-p{color:var(--muted);line-height:1.8;font-size:0.93rem;margin-bottom:1rem}
+.sobre-p strong{color:var(--text);font-weight:500}
+.tags{display:flex;flex-wrap:wrap;gap:0.5rem;margin-top:1.5rem}
+.tag{background:rgba(201,169,122,0.08);border:0.5px solid var(--border);color:var(--accent);padding:0.32rem 0.85rem;border-radius:50px;font-size:0.77rem;letter-spacing:0.04em;transition:all 0.3s ease;cursor:pointer}
+.tag:hover{background:rgba(212, 165, 116, 0.16);border-color:var(--accent);transform:translateY(-2px)}
+.dif-grid{display:grid;grid-template-columns:1fr 1fr;gap:0.85rem}
+.dif{background:var(--bg3);border:0.5px solid var(--border);border-radius:14px;padding:1.4rem;transition:border-color 0.25s,transform 0.25s,box-shadow 0.25s;position:relative}
+.dif:hover{border-color:var(--accent);transform:translateY(-3px);box-shadow:0 8px 24px rgba(212, 165, 116, 0.1)}
+.dif-sym{font-size:1.3rem;margin-bottom:0.7rem;color:var(--accent)}
+.dif h4{font-size:0.88rem;font-weight:500;margin-bottom:0.35rem}
+.dif p{font-size:0.78rem;color:var(--muted);line-height:1.65}
+
+/* ── PORTFÓLIO ── */
+.portfolio-tabs{display:flex;gap:1rem;margin-bottom:2.5rem;flex-wrap:wrap}
+.ptab{background:var(--bg3);border:0.5px solid var(--border);color:var(--muted);padding:0.5rem 1.3rem;border-radius:50px;font-size:0.82rem;cursor:pointer;transition:all 0.3s;letter-spacing:0.04em;position:relative}
+.ptab::after{content:'';position:absolute;bottom:0;left:0;width:0;height:2px;background:linear-gradient(90deg, var(--accent), var(--accent-pink));transition:width 0.3s}
+.ptab.active,.ptab:hover{background:rgba(201,169,122,0.12);border-color:var(--accent);color:var(--accent)}
+.ptab:hover::after{width:100%}
+.portfolio-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:1.2rem}
+.pcard{background:var(--bg3);border:0.5px solid var(--border);border-radius:16px;padding:1.6rem;transition:border-color 0.25s,transform 0.25s;overflow:hidden}
+.pcard:hover{border-color:var(--border2);transform:translateY(-3px);box-shadow:0 8px 32px rgba(212, 165, 116, 0.08)}
+.pcard-tag{font-size:0.7rem;letter-spacing:0.14em;text-transform:uppercase;color:var(--accent);margin-bottom:0.8rem}
+.pcard h3{font-family:'Playfair Display',serif;font-size:1.15rem;margin-bottom:0.5rem}
+.pcard p{font-size:0.82rem;color:var(--muted);line-height:1.65}
+.pcard-footer{margin-top:1rem;padding-top:1rem;border-top:0.5px solid var(--border);font-size:0.75rem;color:var(--muted)}
+.pcard-footer span{color:var(--text);font-weight:500}
+
+/* ── SERVIÇOS + PREÇOS ── */
+.servicos{background:var(--bg2);position:relative}
+.servicos::before{content:'';position:absolute;top:0;right:-200px;width:400px;height:400px;background:radial-gradient(circle, rgba(232, 137, 160, 0.03), transparent 70%);pointer-events:none}
+.servicos-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(290px,1fr));gap:1.5rem;margin-top:2.5rem}
+.srv{background:var(--bg3);border:0.5px solid var(--border);border-radius:20px;padding:2.2rem;transition:border-color 0.25s,transform 0.25s;position:relative;overflow:hidden}
+.srv:hover{border-color:var(--border2);transform:translateY(-4px);box-shadow:0 12px 40px rgba(232, 137, 160, 0.1)}
+.srv::before{content:'';position:absolute;top:-50%;right:-50%;width:300px;height:300px;background:radial-gradient(circle, rgba(212, 165, 116, 0.05), transparent);border-radius:50%;transition:all 0.3s ease}
+.srv:hover::before{top:-30%;right:-30%}
+.srv-num{position:absolute;top:1.5rem;right:1.8rem;font-family:'Playfair Display',serif;font-size:3.5rem;color:rgba(201,169,122,0.07);line-height:1;pointer-events:none;z-index:0}
+.srv h3{font-family:'Playfair Display',serif;font-size:1.35rem;margin-bottom:0.9rem;position:relative;z-index:1}
+.srv p{font-size:0.85rem;color:var(--muted);line-height:1.75;margin-bottom:1.2rem}
+.srv-list{list-style:none;margin-bottom:1.8rem}
+.srv-list li{font-size:0.8rem;color:var(--muted);padding:0.28rem 0;display:flex;align-items:flex-start;gap:0.5rem}
+.srv-list li::before{content:'→';color:var(--accent);flex-shrink:0;margin-top:0.05rem}
+.srv-price{background:rgba(201,169,122,0.08);border:0.5px solid var(--border2);border-radius:12px;padding:1rem 1.2rem;display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:0.5rem}
+.price-label{font-size:0.72rem;letter-spacing:0.12em;text-transform:uppercase;color:var(--muted)}
+.price-val{font-family:'Playfair Display',serif;font-size:1.6rem;color:var(--accent)}
+.price-old{font-size:0.78rem;color:var(--muted);text-decoration:line-through}
+.extras-box{margin-top:1rem;background:var(--bg4);border:0.5px dashed var(--border);border-radius:14px;padding:1.3rem}
+.extras-box h4{font-size:0.82rem;color:var(--accent);letter-spacing:0.1em;text-transform:uppercase;margin-bottom:0.8rem}
+.extras-box li{font-size:0.8rem;color:var(--muted);padding:0.25rem 0;display:flex;align-items:flex-start;gap:0.5rem;list-style:none}
+.extras-box li::before{content:'＋';color:var(--accent);flex-shrink:0}
+
+/* ── PROCESSO ── */
+.processo-list{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:1.5rem;margin-top:2.5rem;counter-reset:step}
+.step{padding:1.8rem 1.2rem;text-align:center;counter-increment:step;position:relative;transition:all 0.3s ease}
+.step:hover{transform:translateY(-4px)}
+.step::before{content:counter(step,'0'counter(step));display:block;font-family:'Playfair Display',serif;font-size:2.8rem;color:rgba(201,169,122,0.13);line-height:1;margin-bottom:0.6rem;transition:all 0.3s ease}
+.step:hover::before{color:rgba(212, 165, 116, 0.25);font-size:3.2rem}
+.step h4{font-size:0.9rem;font-weight:500;margin-bottom:0.5rem;color:var(--text)}
+.step p{font-size:0.8rem;color:var(--muted);line-height:1.65}
+.step+.step::after{content:'';position:absolute;left:-0.75rem;top:2.5rem;height:1px;width:1rem;background:var(--border)}
+
+/* ── DEPOIMENTOS ── */
+.depo{background:var(--bg2)}
+.depo-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(270px,1fr));gap:1.2rem;margin-top:2.5rem}
+.dc{background:var(--bg3);border:0.5px solid var(--border);border-radius:16px;padding:1.8rem;display:flex;flex-direction:column;gap:1rem;transition:all 0.3s ease;position:relative;overflow:hidden}
+.dc:hover{border-color:var(--accent);transform:translateY(-2px);box-shadow:0 8px 24px rgba(212, 165, 116, 0.08)}
+.dc::before{content:'';position:absolute;top:0;left:0;right:0;height:3px;background:linear-gradient(90deg, var(--accent), var(--accent-pink));transform:scaleX(0);transition:transform 0.3s ease;transform-origin:left}
+.dc:hover::before{transform:scaleX(1)}
+.dc-stars{color:var(--accent);letter-spacing:3px;font-size:0.85rem}
+.dc blockquote{font-size:0.86rem;color:var(--muted);line-height:1.78;font-style:italic;flex:1}
+.dc-author{display:flex;align-items:center;gap:0.8rem;padding-top:0.8rem;border-top:0.5px solid var(--border)}
+.dc-av{width:38px;height:38px;border-radius:50%;background:rgba(201,169,122,0.12);border:0.5px solid var(--border2);display:flex;align-items:center;justify-content:center;font-size:0.75rem;font-weight:500;color:var(--accent);flex-shrink:0}
+.dc-name{font-size:0.85rem;font-weight:500;line-height:1.2}
+.dc-role{font-size:0.75rem;color:var(--muted)}
+
+/* ── CONTATO ── */
+.cta-box{background:rgba(30, 25, 36, 0.6);backdrop-filter:blur(10px);border:0.5px solid var(--border2);border-radius:24px;padding:4rem 3rem;text-align:center;max-width:680px;margin:0 auto;position:relative;overflow:hidden;box-shadow:0 8px 32px rgba(212, 165, 116, 0.05)}
+.cta-box::before{content:'';position:absolute;bottom:-80px;right:-80px;width:240px;height:240px;background:radial-gradient(circle,rgba(201,169,122,0.06),transparent 70%);pointer-events:none}
+.cta-box::after{content:'';position:absolute;top:-80px;left:-80px;width:240px;height:240px;background:radial-gradient(circle,rgba(232, 137, 160, 0.04),transparent 70%);pointer-events:none}
+.cta-box .s-title{margin-bottom:0.8rem}
+.cta-box > p{color:var(--muted);font-size:0.92rem;margin-bottom:2rem;line-height:1.7}
+.cta-btns{display:flex;gap:1rem;flex-wrap:wrap;justify-content:center;margin-bottom:2rem}
+.social-row{display:flex;gap:2rem;justify-content:center;flex-wrap:wrap}
+.social-row a{color:var(--muted);text-decoration:none;font-size:0.8rem;letter-spacing:0.1em;text-transform:uppercase;transition:color 0.25s}
+.social-row a:hover{color:var(--accent)}
+
+footer{text-align:center;padding:2rem;border-top:0.5px solid var(--border);color:var(--muted);font-size:0.77rem;letter-spacing:0.04em}
+
+@keyframes fadeUp{from{opacity:0;transform:translateY(22px)}to{opacity:1;transform:translateY(0)}}
+@keyframes shimmer{0%{background-position:200% center}50%{background-position:0% center}100%{background-position:-200% center}}
+@keyframes glow{0%,100%{text-shadow:0 0 10px rgba(212, 165, 116, 0.3)}50%{text-shadow:0 0 20px rgba(232, 137, 160, 0.4)}}
+
+section{padding:6rem 2rem;position:relative;z-index:1}
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <span class="nav-logo">Isa Massarioli</span>
+  <ul class="nav-links">
+    <li><a href="#sobre">Sobre</a></li>
+    <li><a href="#portfolio">Portfólio</a></li>
+    <li><a href="#servicos">Serviços</a></li>
+    <li><a href="#depoimentos">Clientes</a></li>
+    <li><a href="#contato">Contato</a></li>
+  </ul>
+</nav>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-bg"></div>
+  <div class="hero-content">
+    <div class="hero-eyebrow"><span></span>Social Media & Branding<span></span></div>
+    <h1 class="hero-title">Conteúdo que<br><em>conecta</em><br>e converte</h1>
+    <p class="hero-sub">Criação de conteúdo estratégico e identidade visual para marcas e profissionais — com foco na área médica, de saúde e pequenas empresas.</p>
+    <div class="hero-cta">
+      <a href="https://api.whatsapp.com/send?phone=5527997197891" class="btn-gold" target="_blank">Fale comigo no WhatsApp</a>
+      <a href="#portfolio" class="btn-ghost">Ver portfólio</a>
+    </div>
+  </div>
+</section>
+
+<!-- CLIENTES BAR -->
+<div class="clientes-bar">
+  <div class="clientes-track">
+    <span class="cliente-name">SOS Energia Solar</span>
+    <span class="cliente-name">✦</span>
+    <span class="cliente-name">Tile Pro Services</span>
+    <span class="cliente-name">✦</span>
+    <span class="cliente-name">Dra. Marina Da Rós Malacarne</span>
+    <span class="cliente-name">✦</span>
+    <span class="cliente-name">Arte no Cuidar</span>
+    <span class="cliente-name">✦</span>
+    <span class="cliente-name">Fios.com Materiais Elétricos</span>
+    <span class="cliente-name">✦</span>
+    <span class="cliente-name">Massarioli Veículos</span>
+    <span class="cliente-name">✦</span>
+    <span class="cliente-name">Dra. Sandra Helena Pereira</span>
+    <span class="cliente-name">✦</span>
+    <span class="cliente-name">Beatriz Soares Doceria</span>
+    <span class="cliente-name">✦</span>
+    <!-- repeat -->
+    <span class="cliente-name">SOS Energia Solar</span>
+    <span class="cliente-name">✦</span>
+    <span class="cliente-name">Tile Pro Services</span>
+    <span class="cliente-name">✦</span>
+    <span class="cliente-name">Dra. Marina Da Rós Malacarne</span>
+    <span class="cliente-name">✦</span>
+    <span class="cliente-name">Arte no Cuidar</span>
+    <span class="cliente-name">✦</span>
+    <span class="cliente-name">Fios.com Materiais Elétricos</span>
+    <span class="cliente-name">✦</span>
+    <span class="cliente-name">Massarioli Veículos</span>
+    <span class="cliente-name">✦</span>
+    <span class="cliente-name">Dra. Sandra Helena Pereira</span>
+    <span class="cliente-name">✦</span>
+    <span class="cliente-name">Beatriz Soares Doceria</span>
+    <span class="cliente-name">✦</span>
+  </div>
+</div>
+
+<!-- SOBRE -->
+<section id="sobre" class="sobre">
+  <div class="container">
+    <div class="sobre-grid">
+      <div>
+        <p class="s-label">Sobre mim</p>
+        <h2 class="s-title">Olá, sou a <em>Isa</em></h2>
+        <p class="sobre-p">Sou <strong>Social Media e Designer</strong> especializada em criação de conteúdo estratégico e identidade visual para empresas, influenciadores e profissionais — com forte atuação na <strong>área médica e de saúde</strong>.</p>
+        <p class="sobre-p">Meu trabalho une estratégia, estética e storytelling para construir marcas que geram <strong>conexão real</strong> com o público certo. Cada peça criada tem intenção, consistência e resultado.</p>
+        <p class="sobre-p">Já atendi clientes de segmentos variados — de médicos infectologistas e ginecologistas a materiais elétricos e energia solar — adaptando linguagem visual e tom de voz para cada universo.</p>
+        <div class="tags">
+          <span class="tag">Social Media</span>
+          <span class="tag">Branding</span>
+          <span class="tag">Identidade Visual</span>
+          <span class="tag">Saúde & Medicina</span>
+          <span class="tag">Copywriting</span>
+          <span class="tag">Estratégia de Conteúdo</span>
+          <span class="tag">Re-branding</span>
+          <span class="tag">Design Gráfico</span>
+        </div>
+      </div>
+      <div class="dif-grid">
+        <div class="dif">
+          <div class="dif-sym">✦</div>
+          <h4>Estratégica</h4>
+          <p>Todo conteúdo tem um objetivo claro dentro da jornada do seu público — não é só bonito, é eficiente.</p>
+        </div>
+        <div class="dif">
+          <div class="dif-sym">◈</div>
+          <h4>Criativa</h4>
+          <p>Referências visuais e textuais que saem do genérico e constroem uma marca com personalidade própria.</p>
+        </div>
+        <div class="dif">
+          <div class="dif-sym">◎</div>
+          <h4>Organizada</h4>
+          <p>Planejamento, prazos cumpridos e comunicação clara em todas as etapas do projeto.</p>
+        </div>
+        <div class="dif">
+          <div class="dif-sym">◇</div>
+          <h4>Versátil</h4>
+          <p>Da área médica a veículos, de doceria a elétricos — adapto linguagem e estética para cada negócio.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- PORTFÓLIO -->
+<section id="portfolio">
+  <div class="container">
+    <p class="s-label">Trabalhos realizados</p>
+    <h2 class="s-title">Portfólio de <em>clientes</em></h2>
+    <div class="portfolio-grid">
+
+      <div class="pcard">
+        <div class="portfolio-image" style="background: linear-gradient(135deg, rgba(232, 137, 160, 0.15), rgba(201, 169, 122, 0.1));">
+          <svg width="100%" height="100%" viewBox="0 0 300 280" style="opacity: 0.6;">
+            <rect width="300" height="280" fill="none" stroke="rgba(232,137,160,0.3)" stroke-width="2"/>
+            <text x="150" y="140" text-anchor="middle" fill="rgba(232,137,160,0.4)" font-size="16">Dra. Marina</text>
+          </svg>
+        </div>
+        <div class="pcard-tag">Saúde · Criação de Conteúdo</div>
+        <h3>Dra. Marina Da Rós Malacarne</h3>
+        <p>Infectologista. Conteúdo educativo e estratégico sobre ISTs, Covid Longa, saúde preventiva. Linguagem acessível com visual sofisticado em tons rosados.</p>
+        <div class="pcard-footer">Segmento: <span>Medicina</span></div>
+      </div>
+
+      <div class="pcard">
+        <div class="portfolio-image" style="background: linear-gradient(135deg, rgba(107, 184, 88, 0.15), rgba(201, 169, 122, 0.1));">
+          <svg width="100%" height="100%" viewBox="0 0 300 280" style="opacity: 0.6;">
+            <rect width="300" height="280" fill="none" stroke="rgba(107,184,88,0.3)" stroke-width="2"/>
+            <text x="150" y="140" text-anchor="middle" fill="rgba(107,184,88,0.4)" font-size="16">Arte no Cuidar</text>
+          </svg>
+        </div>
+        <div class="pcard-tag">Saúde · Criação de Conteúdo</div>
+        <h3>Arte no Cuidar</h3>
+        <p>Conteúdo especializado em enfermagem e cuidados com feridas — AGE, skin tears, sulfadiazina de prata. Visual marcante em verde escuro e dourado.</p>
+        <div class="pcard-footer">Segmento: <span>Enfermagem</span></div>
+      </div>
+
+      <div class="pcard">
+        <div class="portfolio-image" style="background: linear-gradient(135deg, rgba(201, 169, 122, 0.15), rgba(232, 137, 160, 0.1));">
+          <svg width="100%" height="100%" viewBox="0 0 300 280" style="opacity: 0.6;">
+            <rect width="300" height="280" fill="none" stroke="rgba(201,169,122,0.3)" stroke-width="2"/>
+            <text x="150" y="140" text-anchor="middle" fill="rgba(201,169,122,0.4)" font-size="16">Dra. Sandra Helena</text>
+          </svg>
+        </div>
+        <div class="pcard-tag">Saúde · Criação de Conteúdo</div>
+        <h3>Dra. Sandra Helena Pereira</h3>
+        <p>Ginecologista, terapeuta sexual e climatério. Conteúdo humanizado sobre menopausa, saúde feminina e terapia sexual, com identidade visual delicada.</p>
+        <div class="pcard-footer">Segmento: <span>Ginecologia & Saúde Sexual</span></div>
+      </div>
+
+      <div class="pcard">
+        <div class="portfolio-image" style="background: linear-gradient(135deg, rgba(255, 165, 0, 0.15), rgba(201, 169, 122, 0.1));">
+          <svg width="100%" height="100%" viewBox="0 0 300 280" style="opacity: 0.6;">
+            <rect width="300" height="280" fill="none" stroke="rgba(255,165,0,0.3)" stroke-width="2"/>
+            <text x="150" y="140" text-anchor="middle" fill="rgba(255,165,0,0.4)" font-size="16">SOS Energia Solar</text>
+          </svg>
+        </div>
+        <div class="pcard-tag">Energia · Criação de Conteúdo</div>
+        <h3>SOS Energia Solar</h3>
+        <p>Carrossel educativo sobre os benefícios da energia solar — redução da conta, sustentabilidade e payback. Paleta quente com laranja e preto.</p>
+        <div class="pcard-footer">Segmento: <span>Energia Renovável</span></div>
+      </div>
+
+      <div class="pcard">
+        <div class="portfolio-image" style="background: linear-gradient(135deg, rgba(220, 20, 60, 0.15), rgba(201, 169, 122, 0.1));">
+          <svg width="100%" height="100%" viewBox="0 0 300 280" style="opacity: 0.6;">
+            <rect width="300" height="280" fill="none" stroke="rgba(220,20,60,0.3)" stroke-width="2"/>
+            <text x="150" y="140" text-anchor="middle" fill="rgba(220,20,60,0.4)" font-size="16">Tile Pro Services</text>
+          </svg>
+        </div>
+        <div class="pcard-tag">Construção · Criação de Conteúdo</div>
+        <h3>Tile Pro Services</h3>
+        <p>Posts de before & after, serviços e diferenciais para empresa de revestimentos em Framingham, MA. Identidade forte em vermelho e preto.</p>
+        <div class="pcard-footer">Segmento: <span>Construção · EUA</span></div>
+      </div>
+
+      <div class="pcard">
+        <div class="portfolio-image" style="background: linear-gradient(135deg, rgba(72, 150, 176, 0.15), rgba(201, 169, 122, 0.1));">
+          <svg width="100%" height="100%" viewBox="0 0 300 280" style="opacity: 0.6;">
+            <rect width="300" height="280" fill="none" stroke="rgba(72,150,176,0.3)" stroke-width="2"/>
+            <text x="150" y="140" text-anchor="middle" fill="rgba(72,150,176,0.4)" font-size="16">Fios.com</text>
+          </svg>
+        </div>
+        <div class="pcard-tag">Varejo · Criação de Conteúdo</div>
+        <h3>Fios.com Materiais Elétricos</h3>
+        <p>Feed dinâmico com tutoriais, lançamentos, sorteios e vagas — comunicação descontraída adaptada para o público técnico e doméstico.</p>
+        <div class="pcard-footer">Segmento: <span>Materiais Elétricos</span></div>
+      </div>
+
+      <div class="pcard">
+        <div class="portfolio-image" style="background: linear-gradient(135deg, rgba(220, 20, 60, 0.15), rgba(201, 169, 122, 0.1));">
+          <svg width="100%" height="100%" viewBox="0 0 300 280" style="opacity: 0.6;">
+            <rect width="300" height="280" fill="none" stroke="rgba(220,20,60,0.3)" stroke-width="2"/>
+            <text x="150" y="140" text-anchor="middle" fill="rgba(220,20,60,0.4)" font-size="14">Massarioli Veículos</text>
+          </svg>
+        </div>
+        <div class="pcard-tag">Automotivo · Criação de Conteúdo</div>
+        <h3>Massarioli Veículos</h3>
+        <p>Posts de vendas, ofertas e entregas para revenda de carros e motos. Visual impactante com identidade consolidada em vermelho, preto e branco.</p>
+        <div class="pcard-footer">Segmento: <span>Compra & Venda de Veículos</span></div>
+      </div>
+
+      <div class="pcard">
+        <div class="portfolio-image" style="background: linear-gradient(135deg, rgba(200, 100, 150, 0.15), rgba(201, 169, 122, 0.1));">
+          <svg width="100%" height="100%" viewBox="0 0 300 280" style="opacity: 0.6;">
+            <rect width="300" height="280" fill="none" stroke="rgba(200,100,150,0.3)" stroke-width="2"/>
+            <text x="150" y="140" text-anchor="middle" fill="rgba(200,100,150,0.4)" font-size="12">Beatriz Soares Doceria</text>
+          </svg>
+        </div>
+        <div class="pcard-tag">Alimentação · Branding</div>
+        <h3>Beatriz Soares Doceria</h3>
+        <p>Criação de identidade visual completa para doceria saudável — logo, variações e submarca em tons de verde, rosa e pink vibrante.</p>
+        <div class="pcard-footer">Segmento: <span>Alimentação Saudável</span></div>
+      </div>
+
+      <div class="pcard">
+        <div class="portfolio-image" style="background: linear-gradient(135deg, rgba(107, 184, 88, 0.15), rgba(201, 169, 122, 0.1));">
+          <svg width="100%" height="100%" viewBox="0 0 300 280" style="opacity: 0.6;">
+            <rect width="300" height="280" fill="none" stroke="rgba(107,184,88,0.3)" stroke-width="2"/>
+            <text x="150" y="140" text-anchor="middle" fill="rgba(107,184,88,0.4)" font-size="12">Dra. Sandra Helena</text>
+          </svg>
+        </div>
+        <div class="pcard-tag">Saúde · Branding</div>
+        <h3>Dra. Sandra Helena — ID Visual</h3>
+        <p>Criação de identidade visual completa: logo com figura feminina em lua crescente, variações em fundo branco e verde sálvia, manual de marca.</p>
+        <div class="pcard-footer">Segmento: <span>Medicina & Branding</span></div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- SERVIÇOS E PREÇOS -->
+<section id="servicos" class="servicos">
+  <div class="container">
+    <p class="s-label">Serviços & Preços</p>
+    <h2 class="s-title">O que posso fazer<br>pela sua <em>marca</em></h2>
+    <div class="servicos-grid">
+
+      <div class="srv">
+        <div class="srv-num">01</div>
+        <h3>Criação de Conteúdo</h3>
+        <p>Conteúdo estratégico para redes sociais com planejamento, design e copywriting — tudo alinhado à identidade e objetivos da sua marca.</p>
+        <ul class="srv-list">
+          <li>Planejamento editorial mensal</li>
+          <li>Design de posts, carrosséis e stories</li>
+          <li>Copywriting das legendas</li>
+          <li>Artes para datas comemorativas</li>
+          <li>Análise e relatório de resultados</li>
+        </ul>
+        <div class="srv-price">
+          <div>
+            <div class="price-label">A partir de</div>
+          </div>
+          <div style="text-align:right">
+            <div class="price-val">Sob consulta</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="srv">
+        <div class="srv-num">02</div>
+        <h3>Identidade Visual</h3>
+        <p>Criação ou reformulação completa da identidade visual da sua marca — do logo ao manual de marca, com tudo que você precisa para se posicionar com profissionalismo.</p>
+        <ul class="srv-list">
+          <li>Logomarca profissional</li>
+          <li>Paleta e esquema de cores personalizado</li>
+          <li>Tipografia e fontes personalizadas</li>
+          <li>Ícone para redes sociais</li>
+          <li>Manual de identidade da marca</li>
+          <li>Aplicações em produtos</li>
+        </ul>
+        <div class="srv-price">
+          <div>
+            <div class="price-label">Promoção</div>
+            <div class="price-old">De R$397,90</div>
+          </div>
+          <div>
+            <div class="price-val">R$247,90</div>
+          </div>
+        </div>
+        <div class="extras-box">
+          <h4>Adicionais disponíveis</h4>
+          <ul>
+            <li>Cartão de visita (físico e digital)</li>
+            <li>10 capas de destaques para Instagram — R$30,00</li>
+            <li>Pasta, canecas e produtos diversos</li>
+          </ul>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- PROCESSO -->
+<section id="processo">
+  <div class="container">
+    <p class="s-label">Como trabalho</p>
+    <h2 class="s-title">Meu <em>processo</em></h2>
+    <div class="processo-list">
+      <div class="step">
+        <h4>Descoberta</h4>
+        <p>Entendemos juntos sua marca, seus objetivos, público-alvo e o que te diferencia no mercado.</p>
+      </div>
+      <div class="step">
+        <h4>Estratégia</h4>
+        <p>Definimos posicionamento, linguagem visual e pilares de conteúdo que fazem sentido para o seu negócio.</p>
+      </div>
+      <div class="step">
+        <h4>Criação</h4>
+        <p>Desenvolvo as peças com cuidado, atenção aos detalhes e dentro dos prazos combinados.</p>
+      </div>
+      <div class="step">
+        <h4>Entrega & Ajustes</h4>
+        <p>Apresento o trabalho, recebo seu feedback e refinamos até você se sentir 100% representada.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- DEPOIMENTOS -->
+<section id="depoimentos" class="depo">
+  <div class="container">
+    <p class="s-label">Clientes</p>
+    <h2 class="s-title">O que dizem<br>sobre o <em>trabalho</em></h2>
+    <div class="depo-grid">
+      <div class="dc">
+        <div class="dc-stars">★★★★★</div>
+        <blockquote>A Isa transformou completamente a minha presença nas redes. Meu Instagram nunca foi tão coerente visualmente e os feedbacks dos pacientes melhoraram muito.</blockquote>
+        <div class="dc-author">
+          <div class="dc-av">DM</div>
+          <div>
+            <div class="dc-name">Dra. Marina Da Rós Malacarne</div>
+            <div class="dc-role">Infectologista</div>
+          </div>
+        </div>
+      </div>
+      <div class="dc">
+        <div class="dc-stars">★★★★★</div>
+        <blockquote>O rebranding ficou incrível! Finalmente tenho uma identidade visual que me representa e que meus clientes reconhecem em qualquer material.</blockquote>
+        <div class="dc-author">
+          <div class="dc-av">SP</div>
+          <div>
+            <div class="dc-name">Dra. Sandra Helena Pereira</div>
+            <div class="dc-role">Ginecologista & Terapeuta Sexual</div>
+          </div>
+        </div>
+      </div>
+      <div class="dc">
+        <div class="dc-stars">★★★★★</div>
+        <blockquote>Profissional extremamente organizada e criativa. Entregou tudo no prazo e o resultado ficou muito além do que eu esperava. Indico de olhos fechados!</blockquote>
+        <div class="dc-author">
+          <div class="dc-av">BS</div>
+          <div>
+            <div class="dc-name">Beatriz Soares</div>
+            <div class="dc-role">Beatriz Soares Doceria Saudável</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CONTATO -->
+<section id="contato">
+  <div class="container">
+    <div class="cta-box">
+      <p class="s-label">Vamos conversar?</p>
+      <h2 class="s-title">Pronta para elevar<br>sua <em>presença digital?</em></h2>
+      <p>Me chame no WhatsApp ou nas redes sociais. Fico feliz em entender seu projeto e ver como posso ajudar sua marca a crescer.</p>
+      <div class="cta-btns">
+        <a href="https://api.whatsapp.com/send?phone=5527997197891" class="btn-gold" target="_blank">(27) 99719-7891</a>
+        <a href="https://instagram.com/massarioli.mkt" class="btn-ghost" target="_blank">@massarioli.mkt</a>
+      </div>
+      <div class="social-row">
+        <a href="https://instagram.com/massarioli.mkt" target="_blank">Instagram</a>
+        <a href="https://api.whatsapp.com/send?phone=5527997197891" target="_blank">WhatsApp</a>
+        <a href="https://www.linkedin.com/in/isamassarioli/" target="_blank">LinkedIn</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <p>© 2026 Isa Massarioli — Social Media & Branding · @massarioli.mkt</p>
+</footer>
+
+</body>
+</html>
